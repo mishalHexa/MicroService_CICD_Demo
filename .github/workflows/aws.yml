@@ -52,7 +52,7 @@ jobs:
         run: |
           aws eks update-kubeconfig \
             --region us-east-1 \
-            --name cicd-next-cluster   # 👈 replace with your EKS cluster name
+            --name ${{ secrets.CLUSTER }}   # 👈 replace with your EKS cluster name
 
       # 7️⃣ Update EKS deployment with new image
       - name: Update Kubernetes deployment
