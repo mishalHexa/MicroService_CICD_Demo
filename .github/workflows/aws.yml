@@ -58,5 +58,5 @@ jobs:
       - name: Update Kubernetes deployment
         run: |
           IMAGE_TAG=${{ github.sha }}
-          kubectl set image deployment/next-app next-app=${{ secrets.ECR_REPO }}:$IMAGE_TAG
-          kubectl rollout status deployment/next-app
+          kubectl set image deployment/demo-cicd-app demo-cicd-app=${{ secrets.ECR_REPO }}:$IMAGE_TAG
+          kubectl rollout status deployment/demo-cicd-app
