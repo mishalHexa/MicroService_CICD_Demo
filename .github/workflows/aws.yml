@@ -31,6 +31,12 @@ jobs:
         run: |
           aws sts get-caller-identity 
 
+      - name: Login to Amazon ECR
+        id: login-ecr
+        run: |
+          aws ecr get-login-password --region us-east-1 \
+            | docker login --username AWS --password-stdin ${{ secrets.DOCKER_USERNAME }}
+
       # 3️⃣ Login to ECR
       - name: Login to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
