@@ -26,6 +26,11 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
           aws-region: us-east-1
 
+      # Your commands that require AWS credentials
+      - name: Check AWS Credentials
+        run: |
+          aws sts get-caller-identity 
+
       # 3️⃣ Login to ECR
       - name: Login to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
